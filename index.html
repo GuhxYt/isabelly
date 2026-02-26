@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Isabelly</title>
+
+<style>
+:root{
+--rosa:#ff5c8a;
+--rosa2:#ff8fb1;
+--bg1:#1a1a1a;
+--bg2:#2c2c2c;
+--card:rgba(0,0,0,.65);
+--texto:#f2f2f2;
+}
+
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Georgia,serif;
+background:black;
+color:var(--texto);
+overflow-x:hidden;
+}
+
+canvas{
+position:fixed;
+inset:0;
+z-index:1;
+pointer-events:none;
+}
+
+#intro{
+position:fixed;
+inset:0;
+background:black;
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:999;
+text-align:center;
+}
+
+.intro-card{
+background:rgba(0,0,0,.8);
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 40px rgba(255,92,138,.3);
+}
+
+.intro-title{
+font-size:2rem;
+color:var(--rosa);
+min-height:60px;
+}
+
+.intro-btn{
+margin-top:20px;
+padding:12px 25px;
+border-radius:50px;
+border:none;
+cursor:pointer;
+font-weight:bold;
+color:white;
+background:linear-gradient(45deg,var(--rosa),var(--rosa2));
+}
+
+.wrap{
+display:none;
+position:relative;
+z-index:2;
+min-height:100vh;
+background:linear-gradient(120deg,var(--bg1),var(--bg2));
+padding:40px 15px;
+}
+
+.container{
+max-width:950px;
+margin:auto;
+background:var(--card);
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 30px rgba(255,92,138,.2);
+}
+
+h1{
+text-align:center;
+color:var(--rosa);
+font-size:2.7rem;
+}
+
+.section{
+margin-top:30px;
+}
+
+.poema{
+margin:20px 0;
+padding-left:15px;
+border-left:3px solid var(--rosa);
+line-height:1.8;
+}
+
+.gallery{
+text-align:center;
+margin-top:20px;
+}
+
+.viewer{
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 0 20px rgba(255,92,138,.3);
+}
+
+.viewer img{
+width:100%;
+height:auto;
+display:block;
+}
+
+.controls{
+margin-top:15px;
+}
+
+.btn{
+padding:10px 18px;
+border-radius:40px;
+border:none;
+cursor:pointer;
+margin:5px;
+font-weight:bold;
+color:white;
+background:linear-gradient(45deg,var(--rosa),var(--rosa2));
+}
+
+.counter{
+display:flex;
+justify-content:center;
+gap:15px;
+margin-top:10px;
+flex-wrap:wrap;
+}
+
+.pill{
+padding:10px 15px;
+border-radius:50px;
+background:rgba(255,92,138,.2);
+}
+
+.assinatura{
+text-align:right;
+margin-top:30px;
+color:var(--rosa2);
+font-style:italic;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="hearts"></canvas>
+
+<div id="intro">
+<div class="intro-card">
+<h2 id="typewriter" class="intro-title"></h2>
+<button class="intro-btn" id="startBtn">Entrar ✨</button>
+</div>
+</div>
+
+<audio id="bgMusic" loop>
+<source src="audio/friends.mp3" type="audio/mpeg">
+</audio>
+
+<div class="wrap" id="wrap">
+<div class="container">
+
+<h1>Isabelly</h1>
+
+<div class="section">
+<div class="counter" id="counter"></div>
+</div>
+
+<div class="section gallery">
+<div class="viewer">
+<img id="galleryImg" src="photos/1.jpg">
+</div>
+<div class="controls">
+<button class="btn" id="prev">⬅</button>
+<button class="btn" id="next">➡</button>
+</div>
+</div>
+
+<div class="section">
+
+<div class="poema">Amar você foi como descobrir o sol depois da tempestade,<br>como entender que a vida pode ser leve.<br>Seu olhar virou abrigo,<br>seu sorriso virou paz,<br>e seu nome virou destino no meu coração.</div>
+
+<div class="poema">Você chegou devagar,<br>sem prometer eternidades,<br>mas ficou como ninguém ficou.<br>Hoje quando penso em futuro,<br>é o seu nome que aparece.</div>
+
+<div class="poema">Existe algo em você que me acalma,<br>como se o mundo diminuísse o volume.<br>Quando você está perto,<br>até o tempo respeita,<br>o que sentimos.</div>
+
+<div class="poema">Se eu pudesse escolher mil vezes,<br>mil vezes escolheria você.<br>Entre todas as possibilidades,<br>foi seu jeito que me ganhou,<br>foi seu coração que me prendeu.</div>
+
+<div class="poema">Te amar não pesa,<br>não cansa,<br>não exige máscaras.<br>É simples como respirar,<br>e necessário como viver.</div>
+
+<div class="poema">Você é a calma que faltava,<br>a certeza em meio à dúvida.<br>Mesmo nos dias difíceis,<br>pensar em você,<br>me fortalece.</div>
+
+<div class="poema">Seu nome ecoa dentro de mim,<br>como uma melodia suave.<br>É lembrança constante,<br>é presença invisível,<br>é amor que não diminui.</div>
+
+<div class="poema">Quando você sorri,<br>meu mundo organiza.<br>Quando você fala,<br>minha alma escuta,<br>porque tudo em você importa.</div>
+
+<div class="poema">Eu não preciso de promessas eternas,<br>só preciso da sua presença sincera.<br>Porque quando você está,<br>o agora já é suficiente,<br>e o futuro deixa de assustar.</div>
+
+<div class="poema">Você não é metade,<br>é inteiro que soma.<br>Não preenche vazios,<br>mas amplia sentimentos,<br>e isso é raro.</div>
+
+<div class="poema">Há dias em que o mundo pesa,<br>mas lembrar de você alivia.<br>Seu carinho é abrigo,<br>seu abraço é casa,<br>e seu amor é refúgio.</div>
+
+<div class="poema">Se amar fosse risco,<br>eu correria mesmo assim.<br>Porque quando é você,<br>vale qualquer medo,<br>vale qualquer tentativa.</div>
+
+<div class="poema">Você transformou rotina em encanto,<br>dias comuns em memórias especiais.<br>Sem esforço,<br>sem pressa,<br>apenas sendo você.</div>
+
+<div class="poema">Meu coração aprendeu seu ritmo,<br>e agora bate diferente.<br>Mais calmo,<br>mais firme,<br>mais seu.</div>
+
+<div class="poema">Te amar é escolha diária,<br>não por obrigação,<br>mas por vontade sincera.<br>Porque estar com você,<br>é onde eu quero estar.</div>
+
+<div class="poema">Se existir destino,<br>acredito que ele nos cruzou.<br>Não por acaso,<br>mas por necessidade,<br>de dois corações que se encontraram.</div>
+
+<div class="poema">Você é poesia viva,<br>daquelas que não precisam rimar.<br>Porque o sentimento é maior,<br>mais forte,<br>mais verdadeiro.</div>
+
+<div class="poema">Entre todas as certezas,<br>a mais bonita é você.<br>Entre todos os sonhos,<br>o mais real,<br>é ter você comigo.</div>
+
+<div class="poema">O amor não gritou,<br>ele apenas aconteceu.<br>Cresceu tranquilo,<br>ocupou espaço,<br>e hoje mora aqui dentro.</div>
+
+<div class="poema">Se eu pudesse resumir tudo,<br>diria apenas seu nome.<br>Porque nele cabe carinho,<br>cabe desejo,<br>e cabe tudo que sinto por você.</div>
+
+</div>
+
+<div class="assinatura">— Com amor, sempre</div>
+
+</div>
+</div>
+
+<script>
+const text="Isabelly ❤️";
+let i=0;
+function typeEffect(){
+if(i<text.length){
+document.getElementById("typewriter").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeEffect,120);
+}}
+typeEffect();
+
+document.getElementById("startBtn").addEventListener("click",()=>{
+document.getElementById("intro").style.display="none";
+document.getElementById("wrap").style.display="block";
+document.getElementById("bgMusic").play();
+});
+
+const startDate=new Date("2024-05-16T00:00:00");
+function updateCounter(){
+const now=new Date();
+const diff=now-startDate;
+const days=Math.floor(diff/1000/60/60/24);
+const hours=Math.floor(diff/1000/60/60)%24;
+const mins=Math.floor(diff/1000/60)%60;
+document.getElementById("counter").innerHTML=
+`<div class="pill">${days} dias</div>
+<div class="pill">${hours} horas</div>
+<div class="pill">${mins} minutos</div>`;
+}
+setInterval(updateCounter,1000);
+updateCounter();
+
+const photos=["photos/1.jpg","photos/2.jpg","photos/3.jpg","photos/4.jpg","photos/5.jpg","photos/6.jpg","photos/7.jpg","photos/8.jpg","photos/9.jpg","photos/10.jpg"];
+let index=0;
+document.getElementById("prev").onclick=()=>{index=(index-1+photos.length)%photos.length;document.getElementById("galleryImg").src=photos[index];}
+document.getElementById("next").onclick=()=>{index=(index+1)%photos.length;document.getElementById("galleryImg").src=photos[index];}
+
+const canvas=document.getElementById("hearts");
+const ctx=canvas.getContext("2d");
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
+resize();addEventListener("resize",resize);
+const hearts=Array.from({length:50},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,size:10+Math.random()*10,vy:.5+Math.random()}));
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+hearts.forEach(h=>{
+h.y-=h.vy;
+if(h.y<-20)h.y=canvas.height+20;
+ctx.fillStyle="#ff5c8a";
+ctx.beginPath();
+ctx.arc(h.x,h.y,h.size,0,Math.PI*2);
+ctx.fill();
+});
+requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
